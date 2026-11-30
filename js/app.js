@@ -32,7 +32,7 @@
 
     // Home Button to root landing page
     var aHome = document.createElement('a');
-    aHome.href = '../../index.html';
+    aHome.href = '../index.html';
     aHome.className = 'nav-btn nav-btn-home';
     aHome.innerHTML = '🏠 Home';
     aHome.title = 'Zurück zur Haupt-Landingpage';
