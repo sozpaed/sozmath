@@ -1,20 +1,31 @@
 /*
-  app.js – Plattform-Logik & Navigation für SozMath v8
+  app.js – Plattform-Logik & Navigation für SozMath v9
 */
 (function() {
   'use strict';
 
   var K = 'sozmath:';
-  function  { return document.querySelector(s); }
-  function 10(s) { return document.querySelectorAll(s); }
-  function getStorage(k, d) { try { var v = localStorage.getItem(K + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
-  function setStorage(k, v) { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} }
+
+  function getStorage(k, d) {
+    try {
+      var v = localStorage.getItem(K + k);
+      return v === null ? d : JSON.parse(v);
+    } catch (e) {
+      return d;
+    }
+  }
+
+  function setStorage(k, v) {
+    try {
+      localStorage.setItem(K + k, JSON.stringify(v));
+    } catch (e) {}
+  }
 
   // Global Config & State
   window.SOZ_CONFIG = {
     app_title: 'Lernportal Mathematik – Entdecken & Üben',
     author: 'Christian Leeser',
-    home_url: '/index.html'
+    home_url: '../index.html'
   };
 
   // Nav Modules List
@@ -24,20 +35,20 @@
     { id: 'mod2', label: '2. Winkelarten', url: 'winkel.html' },
     { id: 'mod3', label: '3. Zufall & Würfel', url: 'wuerfel.html' },
     { id: 'mod4', label: '4. Goldener Schnitt', url: 'goldenratio.html' },
-    { id: 'ws', label: 'Ὅa Mathe-Wissensspeicher', url: 'wissensspeicher_mathe.html' }
+    { id: 'ws', label: '📚 Mathe-Wissensspeicher', url: 'wissensspeicher_mathe.html' }
   ];
 
   function renderTopNav() {
-    var nav = ;
+    var nav = document.getElementById('topNav');
     if (!nav) return;
     nav.innerHTML = '';
 
     // Home Button to root landing page
     var aHome = document.createElement('a');
-    var homeTarget = (window.SOZ_CONFIG && window.SOZ_CONFIG.home_url) ? window.SOZ_CONFIG.home_url : '/index.html';
+    var homeTarget = (window.SOZ_CONFIG && window.SOZ_CONFIG.home_url) ? window.SOZ_CONFIG.home_url : '../index.html';
     aHome.href = homeTarget;
     aHome.className = 'nav-btn nav-btn-home';
-    aHome.innerHTML = 'Ἶ0 Home';
+    aHome.innerHTML = '🏠 Home';
     aHome.title = 'Zurück zur Haupt-Landingpage';
     nav.appendChild(aHome);
 
