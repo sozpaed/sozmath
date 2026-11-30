@@ -1,5 +1,5 @@
 /*
-  app.js – Plattform-Logik & Navigation für sozmath
+  app.js – Plattform-Logik & Navigation für SozMath v7
 */
 (function() {
   'use strict';
@@ -22,6 +22,7 @@
     { id: 'mod1', label: '1. Kopfrechnen', url: 'multicalc.html' },
     { id: 'mod2', label: '2. Winkelarten', url: 'winkel.html' },
     { id: 'mod3', label: '3. Zufall & Würfel', url: 'wuerfel.html' },
+    { id: 'mod4', label: '4. Goldener Schnitt', url: 'goldenratio.html' },
     { id: 'ws', label: '📚 Mathe-Wissensspeicher', url: 'wissensspeicher_mathe.html' }
   ];
 
@@ -32,8 +33,7 @@
 
     // Home Button to root landing page
     var aHome = document.createElement('a');
-    var homeUrl = (window.SOZ_CONFIG && window.SOZ_CONFIG.home_url) ? window.SOZ_CONFIG.home_url : '/index.html';
-    aHome.href = homeUrl;
+    aHome.href = '../index.html';
     aHome.className = 'nav-btn nav-btn-home';
     aHome.innerHTML = '🏠 Home';
     aHome.title = 'Zurück zur Haupt-Landingpage';
@@ -54,7 +54,6 @@
     });
   }
 
-  // Load config asynchronously
   function loadConfig() {
     fetch('config.json')
       .then(function(res) { return res.json(); })
@@ -63,7 +62,7 @@
           window.SOZ_CONFIG = Object.assign(window.SOZ_CONFIG, cfg);
         }
       })
-      .catch(function(err) { /* fallback to default */ });
+      .catch(function(err) {});
   }
 
   window.SozApp = {

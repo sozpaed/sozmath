@@ -3,27 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Modul 2: Winkelarten & Geometrie – Lernportal Mathematik</title>
+  <title>Geometrie &amp; Winkelarten – Modul 2</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
   <header>
     <div class="header-content">
-      <h1>📐 Modul 2: Darstellung von Winkelarten</h1>
-      <p>Interaktives Erforschen von Winkeln von 0° bis 360°</p>
+      <h1>📐 Modul 2: Geometrie &amp; Winkelarten</h1>
+      <p>Erkunde Winkel von 0° bis 360° interaktiv auf dem Canvas!</p>
     </div>
-    <nav id="topNav" aria-label="Hauptnavigation Module"></nav>
+    <nav id="topNav" aria-label="Hauptnavigation"></nav>
   </header>
 
-  <main class="layout">
-    <div class="grid" style="grid-template-columns: 1fr 340px;">
-      <!-- Interactive Canvas Area -->
+  <main>
+    <div class="module-grid">
+      <!-- Main Canvas Card -->
       <div class="card">
-        <h2>Winkelzeicher (Live-Vorschau)</h2>
-        
-        <div class="canvas-wrapper">
-          <canvas id="arcArea" width="500" height="400"></canvas>
-        </div>
+        <h2>Interaktiver Winkel-Visualisierer</h2>
+
+        <canvas id="arcArea" width="600" height="380" style="margin-top: 1rem;"></canvas>
 
         <div class="form-group" style="margin-top: 1.5rem;">
           <label for="winkelSlider" style="display: flex; justify-content: space-between;">
@@ -35,7 +34,6 @@
           </div>
         </div>
 
-        <!-- Info Badge about active angle category -->
         <div id="catInfoBox" class="alert alert-info" style="margin-top: 1rem;">
           <div>
             <strong id="catTitle" style="font-size: 1.1rem;">Spitzer Winkel</strong>
@@ -55,13 +53,13 @@
           <label><input type="checkbox" id="showSector" checked> Winkelbereich / Fläche einfärben</label>
         </div>
         <div class="form-group">
-          <label><input type="checkbox" id="showLabels" checked> Schenkel & Punkte (A, S, B) beschriften</label>
+          <label><input type="checkbox" id="showLabels" checked> Schenkel &amp; Punkte (A, S, B) beschriften</label>
         </div>
 
         <hr style="border: none; border-top: 1px solid var(--border-light); margin: 1.5rem 0;">
 
         <h2>🎯 Interaktives Übungsquiz</h2>
-        <p style="font-size: 0.88rem;">Testen dein Wissen! Stelle den geforderten Zielwinkel am Regler ein.</p>
+        <p style="font-size: 0.88rem; margin-bottom: 0.75rem;">Stelle den geforderten Zielwinkel am Regler ein!</p>
 
         <div style="background: #f1f5f9; padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
           <div style="font-size: 0.9rem; font-weight: 700; color: #1e293b;" id="quizTaskText">Klicke auf „Neue Quiz-Aufgabe“</div>
@@ -76,7 +74,7 @@
   <footer>
     <p>
       Lernportal Mathematik · Didaktisches Angebot Sekundarstufe I · © Christian Leeser<br>
-      <a href="impressum.html">Impressum</a> · <a href="index.html#impressum">Datenschutzerklärung</a> · <a href="LICENSE.md" target="_blank">MIT-Lizenz</a>
+      <a href="impressum.html">⚖️ Impressum &amp; Rechtliche Hinweise</a> · <a href="index.html#impressum">Datenschutzerklärung</a> · <a href="LICENSE.md" target="_blank">MIT-Lizenz</a>
     </p>
   </footer>
 
@@ -100,6 +98,7 @@
       var quizFeedback = document.getElementById('quizFeedback');
 
       var targetAngle = null;
+      var solvedCount = SozApp.getStorage('angle_quiz_score', 0);
 
       function render() {
         var deg = parseInt(slider.value, 10) || 0;
@@ -126,6 +125,8 @@
       function checkQuiz(currentDeg) {
         if (targetAngle === null) return;
         if (currentDeg === targetAngle) {
+          solvedCount++;
+          SozApp.setStorage('angle_quiz_score', solvedCount);
           quizFeedback.className = 'alert alert-success';
           quizFeedback.innerHTML = '🎉 <strong>Korrekt!</strong> Du hast den Zielwinkel von ' + targetAngle + '° exakt eingestellt!';
           quizFeedback.style.display = 'flex';

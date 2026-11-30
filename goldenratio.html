@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goldener Schnitt &amp; Fibonacci – Modul 4</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <h1>🌀 Modul 4: Goldener Schnitt &amp; Fibonacci</h1>
+      <p>Untersuche das mathematische Teilungsverhältnis &Phi; &approx; 1,618033 in Geometrie, Kunst und Natur.</p>
+    </div>
+    <nav id="topNav" aria-label="Hauptnavigation"></nav>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(1)">📏 Goldene Streckenteilung</button>
+      <button class="tab-btn" onclick="switchTab(2)">🌀 Goldene Rechtecke &amp; Spirale</button>
+      <button class="tab-btn" onclick="switchTab(3)">🎨 Kunst, Natur &amp; Alltags-Quiz</button>
+    </div>
+
+    <!-- TAB 1: Streckenteilung -->
+    <div id="tab1" class="tab-content">
+      <div class="module-grid">
+        <div class="card">
+          <h2>Live-Streckenteilung</h2>
+          <p style="margin-bottom: 1rem;">Bewege den Schieberegler, um den Teilungspunkt der Strecke zu verändern. Beobachte, wie sich die Verhältnisse <strong>a / b</strong> und <strong>(a+b) / a</strong> verändern!</p>
+
+          <canvas id="sectionCanvas" width="650" height="200"></canvas>
+
+          <div class="form-group" style="margin-top: 1.5rem;">
+            <label for="splitSlider" style="display: flex; justify-content: space-between;">
+              <span>Teilungsverhältnis (Länge von a):</span>
+              <span style="color: var(--primary); font-size: 1.2rem; font-weight: 800;" id="splitValText">61.8%</span>
+            </label>
+            <div class="range-slider">
+              <input type="range" id="splitSlider" min="10" max="90" value="61.8" step="0.1">
+            </div>
+          </div>
+
+          <!-- Live Hint Box directly under slider -->
+          <div id="liveHintBox" class="alert alert-gold" style="margin-top: 1rem;">
+            <!-- Dynamically filled by JS -->
+          </div>
+        </div>
+
+        <!-- Sidebar Challenge -->
+        <div class="card">
+          <h2>🎯 Challenge: Treffe &Phi;!</h2>
+          <p style="font-size: 0.88rem; margin-bottom: 1rem;">Stelle den Schieberegler so exakt ein, dass das Teilungsverhältnis genau dem Goldenen Schnitt <strong>&Phi; = 1,618033...</strong> entspricht!</p>
+
+          <div style="background: #f1f5f9; padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+            <div style="font-size: 0.9rem; font-weight: 700; color: #1e293b;" id="challengeStatus">Aktuelles Verhältnis a/b: 1.618</div>
+            <button type="button" id="checkChallengeBtn" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem; justify-content: center;">🎯 Teilung prüfen</button>
+          </div>
+
+          <div id="challengeResult" class="alert" style="display: none; margin-top: 1rem;"></div>
+
+          <hr style="border: none; border-top: 1px solid var(--border-light); margin: 1.5rem 0;">
+
+          <h3>💡 Mathematischer Merksatz</h3>
+          <p style="font-size: 0.85rem; color: #334155; margin-top: 0.5rem; background: #fff7ed; padding: 0.75rem; border-radius: 6px; border: 1px solid #fed7aa;">
+            Eine Strecke ist im <strong>Goldenen Schnitt</strong> geteilt, wenn sich das größere Teilstück <em>a</em> zum kleineren Teilstück <em>b</em> verhält wie die Gesamtstrecke <em>(a+b)</em> zum größeren Teilstück <em>a</em>:
+            <br><strong style="display: block; text-align: center; margin-top: 0.4rem; font-size: 0.95rem;">a / b = (a + b) / a &approx; 1,618</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Spirale -->
+    <div id="tab2" class="tab-content" style="display: none;">
+      <div class="card">
+        <h2>Goldenes Rechteck &amp; Fibonacci-Spirale</h2>
+        <p style="margin-bottom: 1rem;">Die Fibonacci-Zahlenfolge (1, 1, 2, 3, 5, 8, 13, 21...) bildet die Grundlage für die logarithmische Goldene Spirale.</p>
+
+        <canvas id="spiralCanvas" width="750" height="420"></canvas>
+
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <label for="spiralSlider" style="display: flex; justify-content: space-between;">
+            <span>Anzahl Fibonacci-Quadrate: <strong id="spiralVal" style="color: var(--primary); font-size: 1.1rem;">8</strong></span>
+          </label>
+          <div class="range-slider">
+            <input type="range" id="spiralSlider" min="2" max="10" value="8" step="1">
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid var(--border-light);">
+          <h3>📊 Konvergenztabelle der Fibonacci-Quotienten</h3>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem;">Der Quotient aufeinanderfolgender Fibonacci-Zahlen nähert sich der Zahl &Phi; immer genauer an:</p>
+          <div id="fibTableBox" style="font-family: monospace; font-size: 0.88rem; color: #1e293b;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Alltags-Quiz -->
+    <div id="tab3" class="tab-content" style="display: none;">
+      <div class="card">
+        <h2>🎨 Alltags-Quiz: Wo liegt der Goldene Schnitt vor?</h2>
+        <p style="margin-bottom: 1rem;">Testen dein Wissen in 8 Fragen zu Kunst, Natur, Architektur und Technik!</p>
+
+        <!-- Question Loop Box -->
+        <div id="quizContainer" style="background: #f8fafc; border: 1px solid var(--border); padding: 1.5rem; border-radius: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <span style="font-size: 0.85rem; font-weight: 800; color: var(--primary);" id="quizProgressText">Frage 1 von 8</span>
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--muted);" id="quizScoreText">Punkte: 0</span>
+          </div>
+
+          <h3 id="quizQuestionTitle" style="font-size: 1.15rem; margin-bottom: 1rem; color: var(--text);">Frage wird geladen...</h3>
+
+          <div id="quizOptionsBox" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+
+          <div id="quizExplainBox" class="alert" style="display: none; margin-top: 1rem;"></div>
+
+          <div style="margin-top: 1.25rem; text-align: right;">
+            <button type="button" id="nextQuizBtn" class="btn btn-primary" style="display: none;">Nächste Frage &rarr;</button>
+          </div>
+        </div>
+
+        <!-- End Quiz Summary Box -->
+        <div id="quizSummaryBox" class="alert alert-success" style="display: none; text-align: center; padding: 2rem;">
+          <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;">🎉 Quiz abgeschlossen!</h3>
+          <p id="quizSummaryText" style="font-size: 1.1rem; margin-bottom: 1rem;"></p>
+          <button type="button" id="restartQuizBtn" class="btn btn-primary" onclick="initQuiz()">🔄 Quiz erneut starten</button>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-light); margin: 2rem 0;">
+
+        <h3>🔍 Schnell-Erkundung einzelner Objekte</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem;">Klicke ein Objekt an, um direkt dessen Seitenverhältnis zu prüfen:</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
+          <button type="button" class="btn btn-outline" onclick="checkSingleObj('scheckkarte')">💳 EC-Scheckkarte</button>
+          <button type="button" class="btn btn-outline" onclick="checkSingleObj('quadrat')">⏹️ Reines Quadrat</button>
+          <button type="button" class="btn btn-outline" onclick="checkSingleObj('parthenon')">🏛️ Parthenon Tempel</button>
+          <button type="button" class="btn btn-outline" onclick="checkSingleObj('dina4')">📄 DIN A4 Blatt</button>
+          <button type="button" class="btn btn-outline" onclick="checkSingleObj('screen')">🖥️ 16:9 Display</button>
+          <button type="button" class="btn btn-outline" onclick="checkSingleObj('sonnenblume')">🌻 Sonnenblume</button>
+        </div>
+        <div id="singleObjBox" class="alert" style="display: none; margin-top: 1rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      Lernportal Mathematik · Didaktisches Angebot Sekundarstufe I · © Christian Leeser<br>
+      <a href="impressum.html">⚖️ Impressum &amp; Rechtliche Hinweise</a> · <a href="index.html#impressum">Datenschutzerklärung</a> · <a href="LICENSE.md" target="_blank">MIT-Lizenz</a>
+    </p>
+  </footer>
+
+  <script src="js/sozlib.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function switchTab(num) {
+      document.querySelectorAll('.tab-btn').forEach(function(b, i) {
+        b.classList.toggle('active', i === (num - 1));
+      });
+      document.querySelectorAll('.tab-content').forEach(function(c, i) {
+        c.style.display = i === (num - 1) ? 'block' : 'none';
+      });
+      if (num === 2) renderSpiral();
+    }
+
+    var phiScore = SozApp.getStorage('phi_score', 0);
+
+    // --- Quiz Data ---
+    var QUIZ_QUESTIONS = [
+      {
+        q: "1. Welches Seitenverhältnis besitzt eine Standard EC- oder Kreditkarte (85,6 mm × 53,98 mm)?",
+        opts: [
+          { txt: "A) 1,000 (Exakt quadratisch)", correct: false },
+          { txt: "B) ca. 1,586 (Sehr nah am Goldenen Schnitt 1,618)", correct: true },
+          { txt: "C) 2,000 (Doppelt so breit wie hoch)", correct: false }
+        ],
+        explain: "Richtig! Die ISO/IEC 7810 Scheckkarte ist nach den harmonischen Proportionen des Goldenen Schnitts gestaltet (85,6 / 53,98 ≈ 1,586)."
+      },
+      {
+        q: "2. Wo zeigt sich der Goldene Schnitt im berühmten Gemälde 'Mona Lisa' von Leonardo da Vinci?",
+        opts: [
+          { txt: "A) Nur am Holzrahmen des Bildes", correct: false },
+          { txt: "B) Im Gesichtsoval, den Armproportionen und der zentralen Bildaufteilung", correct: true },
+          { txt: "C) Überhaupt nicht", correct: false }
+        ],
+        explain: "Richtig! Leonardo da Vinci beschäftigte sich intensiv mit der 'De Divina Proportione' und nutzte den Goldenen Schnitt gezielt für ideale Bildproportionen."
+      },
+      {
+        q: "3. Warum sind die Samenstände einer Sonnenblume in Fibonacci-Spiralen angeordnet?",
+        opts: [
+          { txt: "A) Um den verfügbaren Platz optimal und lückenlos auszunutzen", correct: true },
+          { txt: "B) Aus reinem Zufall ohne biologischen Nutzen", correct: false },
+          { txt: "C) Damit das Regenwasser schneller abfließt", correct: false }
+        ],
+        explain: "Richtig! Der Goldene Winkel (~137,5°) sorgt dafür, dass sich wachsende Samen ohne Überschneidungen dicht verpacken."
+      },
+      {
+        q: "4. Entspricht ein normales DIN-A4 Papierblatt dem Goldenen Schnitt?",
+        opts: [
+          { txt: "A) Ja, genau 1,618", correct: false },
+          { txt: "B) Nein, es hat das Seitenverhältnis 1 : √2 ≈ 1,414", correct: true },
+          { txt: "C) Ja, aber nur im Hochformat", correct: false }
+        ],
+        explain: "Richtig! Das DIN-Format basiert auf 1 : √2 ≈ 1,414. Dadurch bleibt das Seitenverhältnis beim Halbierten Blatt (A4 zu A5) exakt gleich."
+      },
+      {
+        q: "5. Welche Rolle spielt der Goldene Schnitt beim antiken Parthenon-Tempel in Athen?",
+        opts: [
+          { txt: "A) Das Breiten- zu Höhenverhältnis der Säulenfassade entspricht dem Goldenen Schnitt", correct: true },
+          { txt: "B) Er wurde für den Durchmesser des Runden Daches genutzt", correct: false },
+          { txt: "C) Die antiken Griechen kannten das Teilungsverhältnis noch nicht", correct: false }
+        ],
+        explain: "Richtig! Die Baumeister des Parthenon konstruierten die Fassadenfront nach dem Goldenen Rechteck für besonders ästhetische Wirkung."
+      },
+      {
+        q: "6. Entspricht ein modernes 16:9 Breitbild-Display exakt dem Goldenen Schnitt?",
+        opts: [
+          { txt: "A) Ja, 16 / 9 ist exakt 1,618", correct: false },
+          { txt: "B) Nein, 16 / 9 = 1,778 (etwas breiter als 1,618)", correct: true },
+          { txt: "C) Nein, 16 / 9 ist schmaler als 1,618", correct: false }
+        ],
+        explain: "Richtig! 16 / 9 = 1,778. Ältere 16:10 Displays (16/10 = 1,60) lagen dem Goldenen Schnitt noch etwas näher."
+      },
+      {
+        q: "7. Was passiert mit dem Quotienten zweier aufeinanderfolgender Fibonacci-Zahlen (f_n / f_{n-1})?",
+        opts: [
+          { txt: "A) Er schrumpft schrittweise gegen 0", correct: false },
+          { txt: "B) Er nähert sich mit jeder höheren Fibonacci-Zahl der Zahl Φ ≈ 1,618033 an", correct: true },
+          { txt: "C) Er bleibt für alle Zahlen konstant bei 2,0", correct: false }
+        ],
+        explain: "Richtig! 1/1=1; 2/1=2; 3/2=1,5; 5/3=1,666; 8/5=1,6; 13/8=1,625; 21/13=1,615... Er konvergiert gegen Φ!"
+      },
+      {
+        q: "8. Welcher mathematische Merksatz beschreibt die Goldene Streckenteilung (a / b)?",
+        opts: [
+          { txt: "A) a / b = (a + b) / a", correct: true },
+          { txt: "B) a / b = a * b", correct: false },
+          { txt: "C) a + b = 100", correct: false }
+        ],
+        explain: "Richtig! Das Verhältnis des größeren Teilnehmers 'a' zum kleineren 'b' entspricht dem Verhältnis der Gesamtlänge '(a+b)' zu 'a'."
+      }
+    ];
+
+    var currentQIdx = 0;
+    var currentQuizPoints = 0;
+
+    function initQuiz() {
+      currentQIdx = 0;
+      currentQuizPoints = 0;
+      document.getElementById('quizContainer').style.display = 'block';
+      document.getElementById('quizSummaryBox').style.display = 'none';
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (currentQIdx >= QUIZ_QUESTIONS.length) {
+        // End of quiz
+        document.getElementById('quizContainer').style.display = 'none';
+        var sumBox = document.getElementById('quizSummaryBox');
+        sumBox.style.display = 'block';
+        document.getElementById('quizSummaryText').innerHTML = 'Du hast <strong>' + currentQuizPoints + ' von ' + QUIZ_QUESTIONS.length + ' Fragen</strong> richtig beantwortet!';
+        return;
+      }
+
+      var q = QUIZ_QUESTIONS[currentQIdx];
+      document.getElementById('quizProgressText').textContent = 'Frage ' + (currentQIdx + 1) + ' von ' + QUIZ_QUESTIONS.length;
+      document.getElementById('quizScoreText').textContent = 'Punkte: ' + currentQuizPoints;
+      document.getElementById('quizQuestionTitle').textContent = q.q;
+
+      var optBox = document.getElementById('quizOptionsBox');
+      optBox.innerHTML = '';
+
+      var expBox = document.getElementById('quizExplainBox');
+      expBox.style.display = 'none';
+
+      var nextBtn = document.getElementById('nextQuizBtn');
+      nextBtn.style.display = 'none';
+
+      q.opts.forEach(function(opt, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-outline';
+        btn.style.textAlign = 'left';
+        btn.style.justifyContent = 'flex-start';
+        btn.textContent = opt.txt;
+        btn.onclick = function() {
+          // Disable all buttons
+          Array.from(optBox.children).forEach(function(b) { b.disabled = true; });
+
+          expBox.style.display = 'block';
+          if (opt.correct) {
+            currentQuizPoints++;
+            phiScore++;
+            SozApp.setStorage('phi_score', phiScore);
+            expBox.className = 'alert alert-success';
+            expBox.innerHTML = '🎉 ' + q.explain;
+          } else {
+            expBox.className = 'alert alert-danger';
+            expBox.innerHTML = '❌ <strong>Leider nicht richtig.</strong> ' + q.explain;
+          }
+          nextBtn.style.display = 'inline-flex';
+        };
+        optBox.appendChild(btn);
+      });
+    }
+
+    document.getElementById('nextQuizBtn').addEventListener('click', function() {
+      currentQIdx++;
+      renderQuestion();
+    });
+
+    function checkSingleObj(type) {
+      var box = document.getElementById('singleObjBox');
+      box.style.display = 'block';
+
+      if (type === 'scheckkarte') {
+        box.className = 'alert alert-success';
+        box.innerHTML = '💳 <strong>EC-Karte:</strong> 85,6 mm &times; 53,98 mm &rarr; Verhältnis 1,586 (Nahe am Goldenen Schnitt 1,618).';
+      } else if (type === 'quadrat') {
+        box.className = 'alert alert-danger';
+        box.innerHTML = '⏹️ <strong>Quadrat:</strong> 1:1 = 1,00 (Kein Goldener Schnitt).';
+      } else if (type === 'parthenon') {
+        box.className = 'alert alert-success';
+        box.innerHTML = '🏛️ <strong>Parthenon Tempel:</strong> Fassadenansicht entspricht dem Goldenen Rechteck.';
+      } else if (type === 'dina4') {
+        box.className = 'alert alert-danger';
+        box.innerHTML = '📄 <strong>DIN A4 Blatt:</strong> 297 mm &times; 210 mm &rarr; Verhältnis 1 : &radic;2 &approx; 1,414.';
+      } else if (type === 'screen') {
+        box.className = 'alert alert-danger';
+        box.innerHTML = '🖥️ <strong>16:9 Display:</strong> 16 / 9 = 1,778 (Breiter als 1,618).';
+      } else if (type === 'sonnenblume') {
+        box.className = 'alert alert-success';
+        box.innerHTML = '🌻 <strong>Sonnenblume:</strong> Samenanordnung in Spiralen im Goldenen Winkel (~137,5°).';
+      }
+    }
+
+    function renderSpiral() {
+      var canvas = document.getElementById('spiralCanvas');
+      var slider = document.getElementById('spiralSlider');
+      var valText = document.getElementById('spiralVal');
+      if (!canvas || !slider) return;
+      var steps = parseInt(slider.value, 10) || 8;
+      valText.textContent = steps;
+      SozGolden.drawFibonacciSpiral(canvas, steps);
+
+      // Render Fibonacci Table
+      var fibs = SozGolden.getFibonacciSequence(steps);
+      var tableBox = document.getElementById('fibTableBox');
+      if (tableBox) {
+        var html = '<ul style="list-style: none; padding: 0;">';
+        for (var i = 1; i < fibs.length; i++) {
+          var ratio = (fibs[i] / fibs[i - 1]).toFixed(6);
+          html += '<li style="padding: 0.2rem 0; border-bottom: 1px solid #e2e8f0;">' +
+                  'f<sub>' + (i+1) + '</sub> / f<sub>' + i + '</sub> = ' + fibs[i] + ' / ' + fibs[i-1] + ' = <strong>' + ratio + '</strong></li>';
+        }
+        html += '</ul>';
+        tableBox.innerHTML = html;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var secCanvas = document.getElementById('sectionCanvas');
+      var splitSlider = document.getElementById('splitSlider');
+      var splitValText = document.getElementById('splitValText');
+      var liveHintBox = document.getElementById('liveHintBox');
+
+      var challengeStatus = document.getElementById('challengeStatus');
+      var checkBtn = document.getElementById('checkChallengeBtn');
+      var resultBox = document.getElementById('challengeResult');
+      var spiralSlider = document.getElementById('spiralSlider');
+
+      function renderSection() {
+        var pct = parseFloat(splitSlider.value) || 61.8;
+        splitValText.textContent = pct.toFixed(1) + '%';
+        var info = SozGolden.drawGoldenSection(secCanvas, pct);
+        if (info) {
+          challengeStatus.textContent = 'Aktuelles Verhältnis a/b: ' + info.ratioAB.toFixed(3);
+          if (liveHintBox) {
+            liveHintBox.innerHTML = '<div>' + info.hintText + '<br><span style="font-size: 0.85rem; color: #78350f;">Abweichung von &Phi;: <strong>' + info.diffFromPhi.toFixed(3) + '</strong></span></div>';
+          }
+        }
+      }
+
+      splitSlider.addEventListener('input', renderSection);
+      if (spiralSlider) spiralSlider.addEventListener('input', renderSpiral);
+
+      checkBtn.addEventListener('click', function() {
+        var pct = parseFloat(splitSlider.value) || 61.8;
+        var info = SozGolden.drawGoldenSection(secCanvas, pct);
+        resultBox.style.display = 'block';
+
+        if (info && info.diffFromPhi < 0.008) {
+          phiScore++;
+          SozApp.setStorage('phi_score', phiScore);
+          resultBox.className = 'alert alert-success';
+          resultBox.innerHTML = '🎉 <strong>Perfekt!</strong> Du hast den Goldenen Schnitt exakt getroffen (&Phi; &approx; 1,618)!';
+        } else {
+          resultBox.className = 'alert alert-info';
+          resultBox.innerHTML = '📏 Abweichung von &Phi;: ' + (info ? info.diffFromPhi.toFixed(3) : '0');
+        }
+      });
+
+      initQuiz();
+      renderSection();
+    });
+  </script>
+</body>
+</html>
