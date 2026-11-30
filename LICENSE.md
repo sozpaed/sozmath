@@ -21,4 +21,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-*Entwickelt mit Unterstützung von Gemini Notebook für den Mathematikunterricht in der Sekundarstufe I.*
+
+### 🤖 Transparenz & KI-Unterstützung
+Diese Lernplattform, der Programmcode sowie die mathematischen Visualisierungs- und Begleitmaterialien wurden in Kooperation und mit Unterstützung von **Gemini Notebook** konzipiert, entwickelt und didaktisch aufbereitet.
