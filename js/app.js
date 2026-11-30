@@ -32,7 +32,8 @@
 
     // Home Button to root landing page
     var aHome = document.createElement('a');
-    aHome.href = '../index.html';
+    var homeUrl = (window.SOZ_CONFIG && window.SOZ_CONFIG.home_url) ? window.SOZ_CONFIG.home_url : '/index.html';
+    aHome.href = homeUrl;
     aHome.className = 'nav-btn nav-btn-home';
     aHome.innerHTML = '🏠 Home';
     aHome.title = 'Zurück zur Haupt-Landingpage';
