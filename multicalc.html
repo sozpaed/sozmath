@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modul 1: Kopfrechnen & Multiplikation – Lernportal Mathematik</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>🧮 Modul 1: Kopfrechnen & Multiplikation</h1>
+      <p>Trainiere deine Kopfrechenfähigkeiten beim Multiplizieren</p>
+    </div>
+    <nav id="topNav" aria-label="Hauptnavigation Module"></nav>
+  </header>
+
+  <main class="layout">
+    <div class="grid" style="grid-template-columns: 1fr 320px;">
+      <!-- Exercise Area -->
+      <div class="card">
+        <h2>Aufgabe lösen</h2>
+        
+        <div id="challengeAlert" class="alert alert-info" style="font-size: 1.25rem; font-weight: 700;">
+          Klicke auf <strong>„Neue Aufgabe“</strong>, um zu starten!
+        </div>
+
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <label for="resultFromUser">Dein Ergebnis:</label>
+          <input type="number" id="resultFromUser" placeholder="Ergebnis eingeben..." autocomplete="off" style="font-size: 1.2rem; padding: 0.75rem;">
+        </div>
+
+        <div id="feedbackArea" style="display: none;" class="alert"></div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem;">
+          <button type="button" id="newBtn" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.75rem 1.5rem;">✨ Neue Aufgabe</button>
+          <button type="button" id="checkBtn" class="btn btn-secondary" style="font-size: 1.05rem; padding: 0.75rem 1.5rem;">✔️ Prüfe Dein Ergebnis</button>
+          <button type="button" id="resetBtn" class="btn btn-outline" style="margin-left: auto;">🔄 Zurücksetzen</button>
+        </div>
+      </div>
+
+      <!-- Settings & Stats Sidebar -->
+      <div class="card">
+        <h2>⚙️ Einstellungen</h2>
+
+        <div class="form-group">
+          <label for="rangeSlider">Zahlenbereich: 10 bis <span id="rangeVal" style="color: var(--primary); font-size: 1.1rem;">10</span></label>
+          <div class="range-slider">
+            <input type="range" id="rangeSlider" min="10" max="50" value="10" step="1">
+          </div>
+          <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem;">Bestimmt die Obergrenze für die beiden Faktoren.</p>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-light); margin: 1.25rem 0;">
+
+        <h2>🏆 Deinen Punktestand</h2>
+        <div style="background: #f1f5f9; padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+          <div style="font-size: 1.8rem; font-weight: 800; color: var(--primary); text-align: center;" id="pointsCounter">0</div>
+          <div style="text-align: center; font-size: 0.85rem; color: var(--muted); font-weight: 600;">GESAMTPUNKTE</div>
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+            <span>Richtig gelöst:</span>
+            <span id="solvedCount">0</span>
+          </div>
+          <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      Lernportal Mathematik · Didaktisches Angebot Sekundarstufe I · © Christian Leeser<br>
+      <a href="impressum.html">Impressum</a> · <a href="index.html#impressum">Datenschutzerklärung</a> · <a href="LICENSE.md" target="_blank">MIT-Lizenz</a>
+    </p>
+  </footer>
+
+  <script src="js/sozlib.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var currentVal1 = 0;
+      var currentVal2 = 0;
+      var currentResult = null;
+      var isSolved = false;
+      var isGenerated = false;
+
+      var points = SozApp.getStorage('points', 0);
+      var solved = SozApp.getStorage('solved', 0);
+
+      var rangeSlider = document.getElementById('rangeSlider');
+      var rangeVal = document.getElementById('rangeVal');
+      var challengeAlert = document.getElementById('challengeAlert');
+      var resultInput = document.getElementById('resultFromUser');
+      var feedbackArea = document.getElementById('feedbackArea');
+
+      var newBtn = document.getElementById('newBtn');
+      var checkBtn = document.getElementById('checkBtn');
+      var resetBtn = document.getElementById('resetBtn');
+
+      var pointsCounter = document.getElementById('pointsCounter');
+      var solvedCount = document.getElementById('solvedCount');
+      var progressBar = document.getElementById('progressBar');
+
+      function updateUI() {
+        pointsCounter.textContent = points;
+        solvedCount.textContent = solved;
+        var pct = Math.min(100, (solved % 10) * 10);
+        progressBar.style.width = pct + '%';
+        SozApp.setStorage('points', points);
+        SozApp.setStorage('solved', solved);
+      }
+
+      updateUI();
+
+      rangeSlider.addEventListener('input', function() {
+        rangeVal.textContent = rangeSlider.value;
+      });
+
+      newBtn.addEventListener('click', function() {
+        var maxVal = parseInt(rangeSlider.value, 10) || 10;
+        currentVal1 = SozMath.getRandomInt(1, maxVal);
+        currentVal2 = SozMath.getRandomInt(1, maxVal);
+        var calc = new SozCalc(currentVal1, currentVal2);
+        currentResult = calc.getResultOfMultiplication;
+        isSolved = false;
+        isGenerated = true;
+
+        challengeAlert.className = 'alert alert-info';
+        challengeAlert.innerHTML = 'Die Aufgabe lautet: <strong style="font-size: 1.5rem; margin-left: 0.5rem;">' + currentVal1 + ' &times; ' + currentVal2 + '</strong> = ?';
+        
+        resultInput.value = '';
+        resultInput.focus();
+        feedbackArea.style.display = 'none';
+      });
+
+      checkBtn.addEventListener('click', function() {
+        if (!isGenerated) {
+          feedbackArea.className = 'alert alert-warning';
+          feedbackArea.innerHTML = '⚠️ Klicke zuerst auf <strong>„Neue Aufgabe“</strong>!';
+          feedbackArea.style.display = 'flex';
+          return;
+        }
+
+        if (isSolved) {
+          feedbackArea.className = 'alert alert-warning';
+          feedbackArea.innerHTML = 'ℹ️ Diese Aufgabe wurde bereits berechnet. Klicke auf <strong>„Neue Aufgabe“</strong> für eine frische Aufgabe!';
+          feedbackArea.style.display = 'flex';
+          return;
+        }
+
+        var userInput = parseInt(resultInput.value, 10);
+        if (isNaN(userInput)) {
+          feedbackArea.className = 'alert alert-warning';
+          feedbackArea.innerHTML = '⚠️ Bitte trage eine Zahl in das Ergebnisfeld ein!';
+          feedbackArea.style.display = 'flex';
+          return;
+        }
+
+        if (userInput === currentResult) {
+          points += 1;
+          solved += 1;
+          isSolved = true;
+          feedbackArea.className = 'alert alert-success';
+          feedbackArea.innerHTML = '🎉 <strong>Gratulation!</strong> Dein Ergebnis (' + currentResult + ') ist vollkommen korrekt!';
+        } else {
+          feedbackArea.className = 'alert alert-danger';
+          feedbackArea.innerHTML = '❌ <strong>Leider falsch.</strong> Das richtige Ergebnis ist <strong>' + currentResult + '</strong> (' + currentVal1 + ' &times; ' + currentVal2 + ').';
+          isSolved = true;
+        }
+
+        feedbackArea.style.display = 'flex';
+        updateUI();
+      });
+
+      resultInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          checkBtn.click();
+        }
+      });
+
+      resetBtn.addEventListener('click', function() {
+        if (confirm('Möchtest du deinen Punktestand zurücksetzen?')) {
+          points = 0;
+          solved = 0;
+          updateUI();
+          feedbackArea.style.display = 'none';
+          challengeAlert.className = 'alert alert-info';
+          challengeAlert.innerHTML = 'Klicke auf <strong>„Neue Aufgabe“</strong>, um zu starten!';
+          isGenerated = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

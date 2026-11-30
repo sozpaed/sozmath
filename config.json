@@ -1,0 +1,8 @@
+{
+  "app_title": "Lernportal Mathematik – Entdecken & Üben",
+  "author": "Christian Leeser",
+  "email": "hl@herr-leeser.de",
+  "default_calc_min": 10,
+  "default_calc_max": 50,
+  "license": "MIT License"
+}
