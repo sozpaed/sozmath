@@ -132,7 +132,17 @@
     renderTopNav: renderTopNav
   };
 
+  
+  function fixLegalLinks() {
+    var isFile = window.location.protocol === 'file:';
+    var rootRel = '../../../../';
+    document.querySelectorAll('.legal-link-impressum').forEach(function(el) { el.href = isFile ? (rootRel + 'impressum.html') : '/impressum.html'; });
+    document.querySelectorAll('.legal-link-datenschutz').forEach(function(el) { el.href = isFile ? (rootRel + 'datenschutz.html') : '/datenschutz.html'; });
+    document.querySelectorAll('.legal-link-license').forEach(function(el) { el.href = isFile ? (rootRel + 'LICENSE.md') : '/LICENSE.md'; });
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
+    fixLegalLinks();
     loadConfigs();
     renderTopNav();
   });
