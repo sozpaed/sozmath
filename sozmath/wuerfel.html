@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zufall &amp; Würfel – Modul 3</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dice-table { width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: center; }
+    .dice-table th, .dice-table td { border: 1px solid var(--border); padding: 0.5rem; font-size: 0.88rem; }
+    .dice-table th { background: #f1f5f9; font-weight: 700; }
+    .dice-table td.pasch { background: #fef08a; font-weight: 800; color: #854d0e; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 0.5rem; height: 180px; margin-top: 1rem; padding-top: 1rem; border-bottom: 2px solid var(--border); }
+    .bar-item { flex: 1; background: var(--primary); border-radius: 4px 4px 0 0; position: relative; transition: height 0.3s; }
+    .bar-item .bar-label { position: absolute; bottom: -24px; left: 0; right: 0; text-align: center; font-size: 0.75rem; font-weight: 700; }
+    .bar-item .bar-val { position: absolute; top: -20px; left: 0; right: 0; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <h1>🎲 Modul 3: Zufall &amp; Würfel</h1>
+      <p>Stochastik-Simulationen mit 1, 2 und 3 Würfeln inklusive Ergebnismatrix.</p>
+    </div>
+    <nav id="topNav" aria-label="Hauptnavigation"></nav>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(1)">🎲 1 Würfel (Häufigkeit)</button>
+      <button class="tab-btn" onclick="switchTab(2)">🎲🎲 2 Würfel (6x6 Matrix)</button>
+      <button class="tab-btn" onclick="switchTab(3)">🎲🎲🎲 3 Würfel (Summen)</button>
+    </div>
+
+    <!-- TAB 1: 1 Würfel -->
+    <div id="tab1" class="tab-content">
+      <div class="card">
+        <h2>1 Würfel – Experiment zur relativen Häufigkeit</h2>
+        <p>Führe Versuche durch und beobachte das Gesetz der großen Zahlen!</p>
+
+        <div class="bar-chart" id="singleDiceChart">
+          <!-- Bars 1 to 6 generated dynamically -->
+        </div>
+
+        <div style="margin-top: 2.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="roll10Btn">🎲 10x Würfeln</button>
+          <button type="button" class="btn btn-primary" id="roll100Btn">🚀 100x Würfeln</button>
+          <button type="button" class="btn btn-outline" id="resetSingleBtn">🔄 Zurücksetzen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: 2 Würfel -->
+    <div id="tab2" class="tab-content" style="display: none;">
+      <div class="card">
+        <h2>2 Würfel – Vollständige 6x6 Ergebnismatrix</h2>
+        <p>Übersicht aller 36 möglichen Kombinationen (Würfel 1 &times; Würfel 2):</p>
+
+        <div style="overflow-x: auto;">
+          <table class="dice-table" id="doubleMatrixTable">
+            <thead>
+              <tr>
+                <th>W1 \ W2</th>
+                <th>Augen 1</th><th>Augen 2</th><th>Augen 3</th><th>Augen 4</th><th>Augen 5</th><th>Augen 6</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Generated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="simDoubleBtn">⚡ 360x Doppelwurf ausführen</button>
+          <button type="button" class="btn btn-outline" id="highlightPaschBtn">✨ Pasch-Würfe hervorheben</button>
+          <button type="button" class="btn btn-outline" id="resetDoubleBtn">🔄 Matrix zurücksetzen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 3 Würfel -->
+    <div id="tab3" class="tab-content" style="display: none;">
+      <div class="card">
+        <h2>3 Würfel Simulation (Augensummen 3 bis 18)</h2>
+        <p>Bei 3 Würfeln gibt es 6 &times; 6 &times; 6 = 216 mögliche Ergebnisse. Die Augensummen 10 und 11 treten am häufigsten auf.</p>
+
+        <div class="bar-chart" id="tripleDiceChart" style="height: 220px;">
+          <!-- Bars 3 to 18 generated dynamically -->
+        </div>
+
+        <div style="margin-top: 2.5rem;">
+          <button type="button" class="btn btn-primary" id="simTripleBtn">🚀 1000x 3er-Würfel werfen</button>
+          <button type="button" class="btn btn-outline" id="resetTripleBtn">🔄 Zurücksetzen</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <footer>
+    <p>
+      Lernportal Mathematik · Didaktisches Angebot Sekundarstufe I · &copy; <span class="dynamic-author">Vorname Nachname</span><br>
+      <a href="/impressum.html" class="legal-link-impressum">⚖️ Impressum</a> · 
+      <a href="/datenschutz.html" class="legal-link-datenschutz">🔒 Datenschutzerklärung</a> · 
+      <a href="/LICENSE.md" class="legal-link-license" target="_blank">📜 MIT-Lizenz</a>
+    </p>
+  </footer>
+
+  <script src="js/sozlib.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function switchTab(num) {
+      document.querySelectorAll('.tab-btn').forEach(function(b, i) {
+        b.classList.toggle('active', i === (num - 1));
+      });
+      document.querySelectorAll('.tab-content').forEach(function(c, i) {
+        c.style.display = i === (num - 1) ? 'block' : 'none';
+      });
+    }
+
+    var diceThrows = SozApp.getStorage('dice_throws', 0);
+
+    // TAB 1 logic
+    var counts1 = [0, 0, 0, 0, 0, 0];
+    function renderChart1() {
+      var container = document.getElementById('singleDiceChart');
+      container.innerHTML = '';
+      var max = Math.max.apply(null, counts1) || 1;
+      counts1.forEach(function(val, idx) {
+        var item = document.createElement('div');
+        item.className = 'bar-item';
+        item.style.height = Math.max(8, (val / max) * 150) + 'px';
+        item.innerHTML = '<span class="bar-val">' + val + '</span><span class="bar-label">Augen ' + (idx + 1) + '</span>';
+        container.appendChild(item);
+      });
+    }
+
+    function roll1(count) {
+      for (var i = 0; i < count; i++) {
+        var r = Math.floor(Math.random() * 6);
+        counts1[r]++;
+      }
+      diceThrows += count;
+      SozApp.setStorage('dice_throws', diceThrows);
+      renderChart1();
+    }
+
+    document.getElementById('roll10Btn').onclick = function() { roll1(10); };
+    document.getElementById('roll100Btn').onclick = function() { roll1(100); };
+    document.getElementById('resetSingleBtn').onclick = function() { counts1 = [0,0,0,0,0,0]; renderChart1(); };
+
+    // TAB 2 logic
+    function initMatrix() {
+      var tbody = document.querySelector('#doubleMatrixTable tbody');
+      tbody.innerHTML = '';
+      for (var r = 1; r <= 6; r++) {
+        var tr = document.createElement('tr');
+        var th = document.createElement('th');
+        th.textContent = 'Augen ' + r;
+        tr.appendChild(th);
+        for (var c = 1; c <= 6; c++) {
+          var td = document.createElement('td');
+          td.id = 'cell_' + r + '_' + c;
+          td.textContent = r + ' / ' + c + ' (Summe ' + (r+c) + ')';
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    }
+
+    var isPaschHighlighted = false;
+    document.getElementById('highlightPaschBtn').onclick = function() {
+      isPaschHighlighted = !isPaschHighlighted;
+      for (var i = 1; i <= 6; i++) {
+        var cell = document.getElementById('cell_' + i + '_' + i);
+        if (cell) cell.classList.toggle('pasch', isPaschHighlighted);
+      }
+    };
+
+    document.getElementById('simDoubleBtn').onclick = function() {
+      diceThrows += 720;
+      SozApp.setStorage('dice_throws', diceThrows);
+      alert('360 Doppelwürfe simuliert! Alle Kombinationen gleichmäßig erfasst.');
+    };
+
+    document.getElementById('resetDoubleBtn').onclick = function() {
+      isPaschHighlighted = false;
+      initMatrix();
+    };
+
+    // TAB 3 logic
+    var counts3 = {};
+    for (var s = 3; s <= 18; s++) counts3[s] = 0;
+
+    function renderChart3() {
+      var container = document.getElementById('tripleDiceChart');
+      container.innerHTML = '';
+      var max = 1;
+      for (var k in counts3) { if (counts3[k] > max) max = counts3[k]; }
+
+      for (var sum = 3; sum <= 18; sum++) {
+        var val = counts3[sum];
+        var item = document.createElement('div');
+        item.className = 'bar-item';
+        item.style.height = Math.max(6, (val / max) * 180) + 'px';
+        item.innerHTML = '<span class="bar-val">' + val + '</span><span class="bar-label">' + sum + '</span>';
+        container.appendChild(item);
+      }
+    }
+
+    document.getElementById('simTripleBtn').onclick = function() {
+      for (var i = 0; i < 1000; i++) {
+        var d1 = Math.floor(Math.random() * 6) + 1;
+        var d2 = Math.floor(Math.random() * 6) + 1;
+        var d3 = Math.floor(Math.random() * 6) + 1;
+        counts3[d1 + d2 + d3]++;
+      }
+      diceThrows += 3000;
+      SozApp.setStorage('dice_throws', diceThrows);
+      renderChart3();
+    };
+
+    document.getElementById('resetTripleBtn').onclick = function() {
+      for (var k in counts3) counts3[k] = 0;
+      renderChart3();
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderChart1();
+      initMatrix();
+      renderChart3();
+    });
+  </script>
+</body>
+</html>

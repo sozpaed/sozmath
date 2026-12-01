@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathe-Wissensspeicher – SozMath</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <h1>📚 Mathe-Wissensspeicher &amp; Nachschlagewerk</h1>
+      <p>Alle wichtigen Fachbegriffe aus Arithmetik, Geometrie, Stochastik und dem Goldenen Schnitt.</p>
+    </div>
+    <nav id="topNav" aria-label="Hauptnavigation"></nav>
+  </header>
+
+  <main>
+    <div class="card" style="margin-bottom: 2rem;">
+      <label for="wsSearchInput" style="font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; display: block;">🔍 Fachbegriff suchen:</label>
+      <input type="text" id="wsSearchInput" placeholder="z. B. Faktor, Winkel, Pasch, Goldener Schnitt, Fibonacci..." style="width: 100%; padding: 0.75rem 1rem; font-size: 1rem; border: 2px solid var(--border); border-radius: 8px; outline: none;">
+    </div>
+
+    <div class="module-grid" id="wsGrid">
+      <!-- Item 1 -->
+      <div class="card ws-item" data-keywords="faktor produkt multiplikation arithmetik mal">
+        <h3>🧮 Faktor &amp; Produkt</h3>
+        <p>Bei der Multiplikation heißen die beiden Rechenzahlen <strong>Faktoren</strong>. Das Ergebnis nennt man <strong>Produkt</strong>.</p>
+        <p style="font-family: monospace; background: #f8fafc; padding: 0.5rem; border-radius: 4px; margin-top: 0.5rem;">Faktor &times; Faktor = Produkt &nbsp;(z. B. 7 &times; 8 = 56)</p>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="card ws-item" data-keywords="kommutativgesetz vertauschungsgesetz">
+        <h3>🧮 Kommutativgesetz (Vertauschungsgesetz)</h3>
+        <p>Bei der Multiplikation darf man die Reihenfolge der Faktoren vertauschen, ohne dass sich das Ergebnis ändert.</p>
+        <p style="font-family: monospace; background: #f8fafc; padding: 0.5rem; border-radius: 4px; margin-top: 0.5rem;">a &times; b = b &times; a &nbsp;(z. B. 4 &times; 9 = 9 &times; 4 = 36)</p>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="card ws-item" data-keywords="spitzer rechter stumpfer voll winkel geometrie grad scheitel schenkel">
+        <h3>📐 Winkelarten (0° bis 360°)</h3>
+        <p>Ein Winkel entsteht durch zwei Schenkel, die sich im Scheitelpunkt <em>S</em> schneiden:</p>
+        <ul style="font-size: 0.88rem; margin-top: 0.5rem; padding-left: 1.25rem;">
+          <li><strong>Spitzer Winkel:</strong> zwischen 0° und 90°</li>
+          <li><strong>Rechter Winkel:</strong> exakt 90°</li>
+          <li><strong>Stumpfer Winkel:</strong> zwischen 90° und 180°</li>
+          <li><strong>Gestreckter Winkel:</strong> exakt 180°</li>
+          <li><strong>Überstumpfer Winkel:</strong> zwischen 180° und 360°</li>
+          <li><strong>Vollwinkel:</strong> exakt 360°</li>
+        </ul>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="card ws-item" data-keywords="stochastik zufall relative haeufigkeit gesetz grosse zahlen wuerfel">
+        <h3>🎲 Relative Häufigkeit &amp; Gesetz der großen Zahlen</h3>
+        <p>Je öfter ein Zufallsexperiment (z. B. Würfeln) wiederholt wird, desto stabiler pendelt sich die relative Häufigkeit um den theoretischen Wahrscheinlichkeitswert ein.</p>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="card ws-item" data-keywords="pasch wuerfel doppelwurf ergebnismatrix">
+        <h3>🎲 Pasch beim Doppelwurf</h3>
+        <p>Von einem <strong>Pasch</strong> spricht man, wenn bei zwei oder mehr Würfeln dieselbe Augenzahl geworfen wird (z. B. 1/1, 2/2, 6/6). Bei 2 Würfeln gibt es 6 Pasch-Möglichkeiten von insgesamt 36 Kombinationen (1/6 = 16,67%).</p>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="card ws-item" data-keywords="goldener schnitt phi teilungsverhaeltnis proportion">
+        <h3>🌀 Goldener Schnitt (&Phi; &approx; 1,618)</h3>
+        <p>Der <strong>Goldene Schnitt</strong> ist das mathematische Teilungsverhältnis einer Strecke, bei dem sich das größere Teilstück <em>a</em> zum kleineren <em>b</em> verhält wie die Gesamtstrecke <em>(a+b)</em> zu <em>a</em>.</p>
+        <p style="font-family: monospace; background: #f8fafc; padding: 0.5rem; border-radius: 4px; margin-top: 0.5rem;">&Phi; = (1 + &radic;5) / 2 &approx; 1,618033</p>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="card ws-item" data-keywords="fibonacci folge spiralen reihe spirale">
+        <h3>🌀 Fibonacci-Folge &amp; Goldene Spirale</h3>
+        <p>Eine Zahlenfolge, bei der sich jede Zahl aus der Summe der beiden vorangegangenen ergibt: <strong>1, 1, 2, 3, 5, 8, 13, 21, 34, 55...</strong></p>
+        <p>Der Quotient aufeinanderfolgender Fibonacci-Zahlen (<em>f_n / f_{n-1}</em>) nähert sich der Zahl &Phi; immer genauer an.</p>
+      </div>
+    </div>
+  </main>
+
+    <footer>
+    <p>
+      Lernportal Mathematik · Didaktisches Angebot Sekundarstufe I · &copy; <span class="dynamic-author">Vorname Nachname</span><br>
+      <a href="/impressum.html" class="legal-link-impressum">⚖️ Impressum</a> · 
+      <a href="/datenschutz.html" class="legal-link-datenschutz">🔒 Datenschutzerklärung</a> · 
+      <a href="/LICENSE.md" class="legal-link-license" target="_blank">📜 MIT-Lizenz</a>
+    </p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var searchInput = document.getElementById('wsSearchInput');
+      var items = document.querySelectorAll('.ws-item');
+
+      searchInput.addEventListener('input', function() {
+        var query = searchInput.value.toLowerCase().trim();
+        items.forEach(function(item) {
+          var kw = item.getAttribute('data-keywords') || '';
+          var text = item.textContent.toLowerCase();
+          if (!query || kw.indexOf(query) !== -1 || text.indexOf(query) !== -1) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kopfrechnen &amp; Multiplikation – Modul 1</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <h1>🧮 Modul 1: Kopfrechnen &amp; Multiplikation</h1>
+      <p>Trainiere dein Kopfrechnen mit zufälligen Multiplikationsaufgaben!</p>
+    </div>
+    <nav id="topNav" aria-label="Hauptnavigation"></nav>
+  </header>
+
+  <main>
+    <div class="module-grid">
+      <div class="card">
+        <h2>Aufgabe lösen</h2>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="calcRangeSlider" style="display: flex; justify-content: space-between;">
+            <span>Zahlenbereich für Aufgaben:</span>
+            <span style="color: var(--primary); font-size: 1.1rem; font-weight: 800;" id="calcRangeVal">10</span>
+          </label>
+          <div class="range-slider">
+            <input type="range" id="calcRangeSlider" min="5" max="50" value="10" step="1">
+          </div>
+        </div>
+
+        <div id="challengeAlert" class="alert alert-info" style="font-size: 1.25rem; font-weight: 700; text-align: center; margin: 1.5rem 0;">
+          Drücke auf „Neue Aufgabe“, um zu starten!
+        </div>
+
+        <div class="form-group">
+          <label for="userAnswer">Dein Ergebnis:</label>
+          <input type="number" id="userAnswer" style="width: 100%; padding: 0.75rem; font-size: 1.1rem; border: 2px solid var(--border); border-radius: 6px;" placeholder="Ergebnis eingeben...">
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
+          <button type="button" id="newChallengeBtn" class="btn btn-primary">⚡ Neue Aufgabe</button>
+          <button type="button" id="checkAnswerBtn" class="btn btn-outline">✔️ Ergebnis prüfen</button>
+        </div>
+
+        <div id="feedbackArea" class="alert" style="display: none; margin-top: 1rem;"></div>
+      </div>
+
+      <!-- Stats Sidebar -->
+      <div class="card">
+        <h2>📊 Deine Übungsstatistik</h2>
+
+        <div style="margin-top: 1rem; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid var(--border-light);">
+          <span style="font-size: 0.85rem; color: var(--muted);">Punkte gesamt:</span>
+          <strong style="font-size: 1.8rem; color: var(--primary); display: block;" id="pointCounter">0</strong>
+        </div>
+
+        <div style="margin-top: 1rem; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid var(--border-light);">
+          <span style="font-size: 0.85rem; color: var(--muted);">Gelöste Aufgaben:</span>
+          <strong style="font-size: 1.3rem; color: var(--text); display: block;" id="solvedCounter">0</strong>
+        </div>
+
+        <button type="button" id="resetPointsBtn" class="btn btn-outline" style="margin-top: 1.5rem; font-size: 0.8rem; width: 100%; justify-content: center;">🔄 Punkte zurücksetzen</button>
+      </div>
+    </div>
+  </main>
+
+    <footer>
+    <p>
+      Lernportal Mathematik · Didaktisches Angebot Sekundarstufe I · &copy; <span class="dynamic-author">Vorname Nachname</span><br>
+      <a href="/impressum.html" class="legal-link-impressum">⚖️ Impressum</a> · 
+      <a href="/datenschutz.html" class="legal-link-datenschutz">🔒 Datenschutzerklärung</a> · 
+      <a href="/LICENSE.md" class="legal-link-license" target="_blank">📜 MIT-Lizenz</a>
+    </p>
+  </footer>
+
+  <script src="js/sozlib.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var slider = document.getElementById('calcRangeSlider');
+      var rangeValText = document.getElementById('calcRangeVal');
+      var challengeAlert = document.getElementById('challengeAlert');
+      var userAnswerInput = document.getElementById('userAnswer');
+      var newBtn = document.getElementById('newChallengeBtn');
+      var checkBtn = document.getElementById('checkAnswerBtn');
+      var feedbackArea = document.getElementById('feedbackArea');
+
+      var pointCounterText = document.getElementById('pointCounter');
+      var solvedCounterText = document.getElementById('solvedCounter');
+      var resetBtn = document.getElementById('resetPointsBtn');
+
+      var currentPoints = SozApp.getStorage('multicalc_points', 0);
+      var currentSolved = SozApp.getStorage('multicalc_solved', 0);
+
+      var currentVal1 = 0, currentVal2 = 0, currentResult = 0;
+      var isSolvedCurrent = false;
+
+      function updateUI() {
+        pointCounterText.textContent = currentPoints;
+        solvedCounterText.textContent = currentSolved;
+      }
+
+      slider.addEventListener('input', function() {
+        rangeValText.textContent = slider.value;
+      });
+
+      function generateTask() {
+        var maxRange = parseInt(slider.value, 10) || 10;
+        var math = new SozMath(maxRange);
+        currentVal1 = math.getRandomNumber();
+        currentVal2 = math.getRandomNumber();
+        var calc = new SozCalc(currentVal1, currentVal2);
+        currentResult = calc.multiply();
+
+        isSolvedCurrent = false;
+        challengeAlert.innerHTML = 'Die Aufgabe lautet: <strong style="font-size: 1.5rem; margin-left: 0.5rem;">' + currentVal1 + ' &times; ' + currentVal2 + '</strong> = ?';
+        userAnswerInput.value = '';
+        userAnswerInput.focus();
+        feedbackArea.style.display = 'none';
+      }
+
+      newBtn.addEventListener('click', generateTask);
+
+      checkBtn.addEventListener('click', function() {
+        if (isSolvedCurrent) {
+          feedbackArea.className = 'alert alert-info';
+          feedbackArea.innerHTML = 'ℹ️ Diese Aufgabe wurde bereits gelöst! Klicke auf <strong>„Neue Aufgabe“</strong>.';
+          feedbackArea.style.display = 'block';
+          return;
+        }
+
+        var val = parseInt(userAnswerInput.value, 10);
+        if (isNaN(val)) {
+          feedbackArea.className = 'alert alert-danger';
+          feedbackArea.innerHTML = '⚠️ Bitte trage eine Zahl ein.';
+          feedbackArea.style.display = 'block';
+          return;
+        }
+
+        feedbackArea.style.display = 'block';
+        if (val === currentResult) {
+          currentPoints += 10;
+          currentSolved += 1;
+          isSolvedCurrent = true;
+          SozApp.setStorage('multicalc_points', currentPoints);
+          SozApp.setStorage('multicalc_solved', currentSolved);
+          updateUI();
+
+          feedbackArea.className = 'alert alert-success';
+          feedbackArea.innerHTML = '🎉 <strong>Korrekt!</strong> ' + currentVal1 + ' &times; ' + currentVal2 + ' = <strong>' + currentResult + '</strong> (+10 Punkte)';
+        } else {
+          feedbackArea.className = 'alert alert-danger';
+          feedbackArea.innerHTML = '❌ <strong>Leider falsch.</strong> Das richtige Ergebnis ist <strong>' + currentResult + '</strong> (' + currentVal1 + ' &times; ' + currentVal2 + ').';
+        }
+      });
+
+      resetBtn.addEventListener('click', function() {
+        if (confirm('Möchtest du deine Kopfrechnen-Punkte zurücksetzen?')) {
+          currentPoints = 0; currentSolved = 0;
+          SozApp.setStorage('multicalc_points', 0);
+          SozApp.setStorage('multicalc_solved', 0);
+          updateUI();
+        }
+      });
+
+      updateUI();
+      generateTask();
+    });
+  </script>
+</body>
+</html>
