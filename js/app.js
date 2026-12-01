@@ -1,21 +1,40 @@
 /*
-  app.js – Plattform-Logik & Navigation für SozMath v11
+  app.js – Plattform-Logik & Navigation für SozMath v12
 */
 (function() {
   'use strict';
 
   var K = 'sozmath:';
-  function $(s) { return document.querySelector(s); }
-  function $$(s) { return document.querySelectorAll(s); }
-  function getStorage(k, d) { try { var v = localStorage.getItem(K + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
-  function setStorage(k, v) { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} }
 
+  function getStorage(k, d) {
+    try {
+      var v = localStorage.getItem(K + k);
+      return v === null ? d : JSON.parse(v);
+    } catch (e) {
+      return d;
+    }
+  }
+
+  function setStorage(k, v) {
+    try {
+      localStorage.setItem(K + k, JSON.stringify(v));
+    } catch (e) {}
+  }
+
+  // Global Config & State
   window.SOZ_CONFIG = {
     app_title: 'Lernportal Mathematik – Entdecken & Üben',
     author: 'Vorname Nachname',
-    home_url: '../index.html'
+    home_url: '/index.html',
+    home_url_relative: '../../../../index.html'
   };
 
+  window.SOZ_CONTACT = {
+    author: 'Vorname Nachname',
+    email: 'kontakt@deine-domain.de'
+  };
+
+  // Nav Modules List
   var NAV_ITEMS = [
     { id: 'dash', label: 'Dashboard', url: 'index.html' },
     { id: 'mod1', label: '1. Kopfrechnen', url: 'multicalc.html' },
@@ -26,12 +45,19 @@
   ];
 
   function renderTopNav() {
-    var nav = $('#topNav');
+    var nav = document.getElementById('topNav');
     if (!nav) return;
     nav.innerHTML = '';
 
+    // Home Button to root landing page
     var aHome = document.createElement('a');
-    var homeTarget = (window.SOZ_CONFIG && window.SOZ_CONFIG.home_url) ? window.SOZ_CONFIG.home_url : '../index.html';
+    var isFileProtocol = window.location.protocol === 'file:';
+    var defaultHome = isFileProtocol ? (window.SOZ_CONFIG.home_url_relative || '../../../../index.html') : (window.SOZ_CONFIG.home_url || '/index.html');
+    var homeTarget = (window.SOZ_CONFIG && window.SOZ_CONFIG.home_url) ? window.SOZ_CONFIG.home_url : defaultHome;
+    if (isFileProtocol && window.SOZ_CONFIG.home_url_relative) {
+      homeTarget = window.SOZ_CONFIG.home_url_relative;
+    }
+
     aHome.href = homeTarget;
     aHome.className = 'nav-btn nav-btn-home';
     aHome.innerHTML = '🏠 Home';
@@ -53,45 +79,45 @@
     });
   }
 
-  function loadConfig() {
+  function applyContactData(data) {
+    if (!data) return;
+    window.SOZ_CONTACT = Object.assign(window.SOZ_CONTACT, data);
+
+    // Update dynamic contact placeholders
+    var authorEls = document.querySelectorAll('.dynamic-author');
+    authorEls.forEach(function(el) { el.textContent = window.SOZ_CONTACT.author; });
+
+    var emailEls = document.querySelectorAll('.dynamic-email');
+    emailEls.forEach(function(el) {
+      el.textContent = window.SOZ_CONTACT.email;
+      if (el.tagName === 'A') {
+        el.href = 'mailto:' + window.SOZ_CONTACT.email;
+      }
+    });
+  }
+
+  function loadConfigs() {
+    // 1. Config
     fetch('config.json')
       .then(function(res) { return res.json(); })
       .then(function(cfg) {
         if (cfg) {
           window.SOZ_CONFIG = Object.assign(window.SOZ_CONFIG, cfg);
-          var homeBtn = document.querySelector('.nav-btn-home');
-          if (homeBtn && window.SOZ_CONFIG.home_url) {
-            homeBtn.href = window.SOZ_CONFIG.home_url;
-          }
+          renderTopNav();
         }
       })
-      .catch(function(err) {});
-  }
+      .catch(function() { renderTopNav(); });
 
-  function loadContactInfo() {
+    // 2. Contact
     fetch('contact.json')
-      .then(function(res) { if (!res.ok) throw new Error('no contact.json'); return res.json(); })
-      .then(function(data) { applyContact(data); })
+      .then(function(res) { return res.json(); })
+      .then(function(cdata) { applyContactData(cdata); })
       .catch(function() {
         fetch('contact.example.json')
           .then(function(res) { return res.json(); })
-          .then(function(data) { applyContact(data); })
+          .then(function(cdata) { applyContactData(cdata); })
           .catch(function() {});
       });
-  }
-
-  function applyContact(data) {
-    if (!data) return;
-    if (data.author) {
-      document.querySelectorAll('[data-contact="author"]').forEach(function(el) { el.textContent = data.author; });
-    }
-    if (data.email) {
-      document.querySelectorAll('[data-contact="email"]').forEach(function(el) { el.textContent = data.email; });
-      document.querySelectorAll('[data-contact="email-link"]').forEach(function(el) { el.href = 'mailto:' + data.email; });
-    }
-    if (data.provider) {
-      document.querySelectorAll('[data-contact="provider"]').forEach(function(el) { el.textContent = data.provider; });
-    }
   }
 
   window.SozApp = {
@@ -101,8 +127,7 @@
   };
 
   document.addEventListener('DOMContentLoaded', function() {
-    loadConfig();
+    loadConfigs();
     renderTopNav();
-    loadContactInfo();
   });
 })();

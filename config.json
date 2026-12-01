@@ -1,6 +1,9 @@
 {
   "app_name": "SozMath",
   "app_title": "SozMath – Lernportal Mathematik",
-  "version": "11.0",
-  "home_url": "../index.html"
+  "version": "12.0",
+  "author": "Vorname Nachname",
+  "email": "kontakt@deine-domain.de",
+  "home_url": "/index.html",
+  "home_url_relative": "../../../../index.html"
 }
