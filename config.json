@@ -1,7 +1,6 @@
 {
   "app_name": "SozMath",
   "app_title": "SozMath – Lernportal Mathematik",
-  "version": "10.0",
-  "author": "Christian Leeser",
-  "home_url": "/index.html"
+  "version": "11.0",
+  "home_url": "../index.html"
 }
